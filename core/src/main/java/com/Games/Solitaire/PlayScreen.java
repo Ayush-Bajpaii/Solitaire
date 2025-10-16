@@ -197,17 +197,10 @@ public class PlayScreen implements Screen {
         elapsedTime = 0;
     }
 
-    @Override
-    public void pause() {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
+    @Override public void dispose() {stage.dispose();
 
-    @Override
-    public void resume() {}
-
-    @Override
-    public void hide() {}
-
-    @Override
-    public void dispose() {
-        stage.dispose();
     }
 }

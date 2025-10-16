@@ -101,7 +101,6 @@ public class CardSelector {
                     }
                 }
             }
-
             if (pyramidCards.isEmpty()) {
                 VictoryDialog.showVictoryDialog(stage, screenWidth, screenHeight, solitaire, previousScreen);
                 playScreen.onVictory();
@@ -109,7 +108,6 @@ public class CardSelector {
 
             }
         }
-
         if (card.getValue() == 13 && (isWasteTop || isFreePyramid)) {
             moveCount++;
             moveHistory.add(new MoveHistory.Move(card, card.getX(), card.getY(),
@@ -125,7 +123,6 @@ public class CardSelector {
                 ),
                 Actions.run(card::remove)
             ));
-
             resetSelection();
             if (pyramidCards.isEmpty()) {
                 VictoryDialog.showVictoryDialog(stage, screenWidth, screenHeight, solitaire, previousScreen);
@@ -133,7 +130,6 @@ public class CardSelector {
             }
             return;
         }
-
         if (isWasteTop || isFreePyramid) {
             if (!selectedCards.contains(card, true)) {
                 selectedCards.add(card);
@@ -143,12 +139,10 @@ public class CardSelector {
                 card.setColor(1f, 1f, 1f, 1f);
             }
         }
-
         if (selectedCards.size == 2) {
             checkPair(selectedCards.get(0), selectedCards.get(1));
         }
     }
-
     private void checkPair(Cards c1, Cards c2) {
         if (c1 == null || c2 == null) return;
 

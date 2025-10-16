@@ -129,14 +129,12 @@ public class Cards extends Image {
 
             Color suitColor = (suit.equalsIgnoreCase("heart") || suit.equalsIgnoreCase("diamond")) ? Color.RED : Color.BLACK;
             font.setColor(suitColor);
-
             font.draw(batch, rank, x + 10, y + cardHeight * .9f);
             batch.setColor(suitColor);
             batch.draw(suitTexture, x + 45, y + cardHeight * .75f, 18, 18);
-
             batch.draw(suitTexture, x + (cardWidth - 30)/ 2f , y +( cardHeight - 30) / 2f , 30, 30);
-
             batch.end();
+
         } else {
             batch.setProjectionMatrix(parentBatch.getProjectionMatrix());
             batch.begin();
@@ -144,10 +142,8 @@ public class Cards extends Image {
             batch.draw(backTexture, x, y, cardWidth, cardHeight);
             batch.end();
         }
-
         parentBatch.begin();
     }
-
     @Override
     public void setColor(Color color) {
         super.setColor(color);
